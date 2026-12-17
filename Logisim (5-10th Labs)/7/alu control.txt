@@ -1,0 +1,16 @@
+0 and
+1 or
+2 xor
+3 nand
+4 nor
+5 xnor
+6 add
+7 sub
+8 mult
+9 div
+10 a'
+11 b'
+12 sgt
+13 sge
+14 slt
+15 sle

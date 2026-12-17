@@ -1,0 +1,34 @@
+.data
+	array: .word 2 3 7 11
+	
+.text
+	main:
+	addi $v0, $0, 5 # burada 5 sayısı aslında derleyiciye, kullanıcının bir tam sayı değeri girmesi için hazırlık yaptırıyor
+	syscall # v0 register'i için bir sistem çağrısı yapmaya yarıyor
+	add $t0, $0, $v0 # t0 register'ına (t0, ... t8'e kadar gidiyor) v0'da tuttuğumuz veriyi iletiyoruz
+	
+	# li $v0, 5
+	# syscall
+	# move $t0, $v0
+	
+	la $t1, array # addi $t1, $0, array
+	li $t2, 4 # bir tam sayının boyutu 4 byte
+	mul $t3, $t0, $t2 # t3 <-- t0 * t2 (input * 4)
+	add $t1, $t1, $t3 # t1, ilk indisini belirtiyordu normalde, artık bu şekilde yapılınca girilen indis çarpı 4 yaparak o elemanın hafızada nerede olduğunun sayısal değerini tutuyor
+	lw $t4, 0($t1)
+	# şimdi bu son satırı mala anlatır gibi (kendime) anlatacağım, öncelikle t1 değeri 0, çünkü ilk elemanın bellekteki adresinin
+	# 0 olduğunu düşünüyoruz. Sonra atıyorum girilen sayı;
+	# 1 ise, 4. 2 ise 8, 3 ise 12 oluyor.
+	# Tamam mı? Daha sonra ise t4 değeri gidiyor array[t1] gibi davranıyor, yani eğer girdi değeri;
+	# 1 ise array[4], 2 ise array[8], 3 ise array[12] oluyor. Ve o adresteki sayıyı depoluyor.
+	
+	# t0, indisi tutuyor. Girilen input değeri, bizim t0'a eşitleniyor.
+	# t1, array'in ilk indisini belirtiyor, başlangıçta 0.
+	# t2, bir tam sayının boyutu olan 4 byte değerini tutuyor, yani t2=4 aslında.
+	# t3, girilen girdi değeri ile tam sayı boyutu olan 4'ün çarpımını tutmak için kullanılıyor.
+	# t4, ise, dizideki "girilen girdi değeri indisindeki sayının adresini" depoluyor. Bu nasıl cümle amk?
+		
+	# sonucu ekrana yazdırmak için kullanmamız gereken kod
+	li $v0, 1
+	add $a0, $0, $t4
+	syscall

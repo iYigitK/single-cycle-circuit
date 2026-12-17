@@ -1,0 +1,24 @@
+.data
+.text
+	main:
+	# a=t0, b=t1 ... ok?
+
+	# scanf("%d", &a);
+	# burada 5 sayısı aslında derleyiciye, kullanıcının bir tam sayı değeri girmesi için hazırlık yaptırıyor
+	addi $v0, $0, 5 # burada v0 bir register ve burada aslında sisteme bu register'a kullanıcının bir girdi girmesi için komut verdirtiyor
+	syscall # v0 register'i için bir sistem çağrısı yapmaya yarıyor
+	add $t0, $0, $v0 # t0 register'ına (t0, ... t8'e kadar gidiyor) v0'da tuttuğumuz veriyi iletiyoruz
+
+	# scanf("%d", &b);
+	addi $v0, $0, 5 # burada v0 bir register ve burada aslında sisteme bu register'a kullanıcının bir girdi girmesi için komut verdirtiyor
+	syscall # v0 register'i için bir sistem çağrısı yapmaya yarıyor
+	add $t1, $0, $v0 # t1 register'ına (t0, ... t8'e kadar gidiyor) v1'de tuttuğumuz veriyi iletiyoruz
+
+	# mul $t2, t1, $t0 (uygulanabilir)
+	mult $t0, $t1 # t0 ve t1 değerlerini çarpıyoruz
+	mflo $t2 # çarpımın alt değerini (ilk 32 bitini) t2'ye kaydediyoruz (o da bir register)
+
+	addi $v0, $0, 1 # v0'a 1 değerini atadığımızda, tam sayıyı çıktı olarak ekrana yazdırma komudunu vermiş oluyoruz
+	add $a0, $0, $t2 # sonucu a0 kaydına atıyoruz
+	syscall # çıktı sonucunu vermek için (printf) syscall komudunu ortaya değil de aşağı yazmak gerekiyor.
+	# (girdi sonucunu vermek için (scanf) syscall komudunu ortaya yazmak gerekiyordu, ondan kafa karışıklığı yaratmasın diye bu şekilde belirttim)
